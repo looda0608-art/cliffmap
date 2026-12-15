@@ -218,11 +218,16 @@
       var head = Math.abs(c.distance) < 500 ? 'at the line'
         : c.distance > 0 ? money(c.distance) + ' to go' : 'past by ' + money(-c.distance);
       var premium = c.premiumPer1000;
-      var premiumText = Math.abs(premium) < 5
-        ? 'No extra charge beyond the ordinary rate.'
-        : premium > 0
-          ? '<b>+' + money(premium) + '</b> per $1,000 past the line, above the ordinary rate.'
-          : '<b>' + money(premium) + '</b> per $1,000 past the line — the extra charge ends here.';
+      var premiumText;
+      if (Math.abs(premium) < 5) {
+        premiumText = 'No extra charge beyond the ordinary rate.';
+      } else if (premium > 0) {
+        premiumText = c.distance < 0
+          ? '<b>+' + money(premium) + '</b> per $1,000 at that line — you are already past it.'
+          : '<b>+' + money(premium) + '</b> per $1,000 past the line, above the ordinary rate.';
+      } else {
+        premiumText = '<b>' + money(premium) + '</b> per $1,000 past the line — the extra charge ends here.';
+      }
       var card = document.createElement('article');
       card.className = 'card ' + cls;
       card.innerHTML =
@@ -584,7 +589,7 @@
       ' · bracket ' + pct(cur.marginalBracket, 0), 64, 268);
 
     // chart
-    var box = { x: 64, y: 300, w: W - 128, h: 210 };
+    var box = { x: 64, y: 294, w: W - 128, h: 172 };
     ctx.save();
     ctx.translate(box.x, box.y);
     paintChart(ctx, { w: box.w, h: box.h, series: series, cliffs: report.cliffs, current: cur, xMax: xMax, compact: true });
@@ -592,11 +597,11 @@
 
     // nearest cliffs
     var lines = report.cliffs.slice(0, 3);
-    ctx.font = '500 17px -apple-system, Segoe UI, sans-serif';
+    ctx.font = '500 16px -apple-system, Segoe UI, sans-serif';
     lines.forEach(function (c, i) {
-      var y = 552 + i * 27;
+      var y = 502 + i * 27;
       ctx.fillStyle = '#93a3b8';
-      ctx.fillText(c.name, 64, y);
+      ctx.fillText(c.name.replace(/ \(.*\)$/, ''), 64, y);
       ctx.fillStyle = c.distance < 0 ? '#ff6f6f' : '#ffb347';
       ctx.textAlign = 'right';
       ctx.fillText(c.distance >= 0 ? money(c.distance) + ' away' : money(-c.distance) + ' past', W - 64, y);
@@ -604,8 +609,11 @@
     });
 
     ctx.fillStyle = '#55647a';
-    ctx.font = '500 14px ui-monospace, Menlo, monospace';
-    ctx.fillText('Effective marginal rate on the next $1,000, by AGI. Estimates, not tax advice.', 64, 604);
+    ctx.font = '500 13px ui-monospace, Menlo, monospace';
+    ctx.fillText('Marginal cost of the next $1,000, by AGI · estimates, not tax advice', 64, 596);
+    ctx.textAlign = 'right';
+    ctx.fillText('looda0608-art.github.io/cliffmap', W - 64, 596);
+    ctx.textAlign = 'left';
     return c;
   }
 
