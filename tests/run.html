@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CliffMap engine tests</title>
+<style>
+  body { background:#070a0f; color:#e9eff7; font:15px/1.6 -apple-system,Segoe UI,sans-serif; margin:0; padding:40px; }
+  pre { white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:13.5px; }
+  .ok { color:#7ee08a; } .bad { color:#ff6f6f; }
+</style>
+</head>
+<body>
+<h1>CliffMap engine test suite</h1>
+<p>Tax year 2026. Same assertions as <code>tests/tax-engine.test.js</code> under Node.</p>
+<div id="out">Running…</div>
+<script src="../tax-engine.js"></script>
+<script src="tax-engine.test.js"></script>
+<script>
+  (function () {
+    var r = window.__cliffmapTests || { pass: 0, fail: 1, failures: ['suite did not run'] };
+    var box = document.getElementById('out');
+    var head = document.createElement('pre');
+    head.className = r.fail ? 'bad' : 'ok';
+    head.textContent = r.pass + ' passed, ' + r.fail + ' failed';
+    box.innerHTML = '';
+    box.appendChild(head);
+    var more = document.createElement('pre');
+    more.textContent = r.failures.join('\n\n');
+    box.appendChild(more);
+    document.title = (r.fail ? 'FAIL ' : 'PASS ') + r.pass + '/' + (r.pass + r.fail) + ' — CliffMap tests';
+  })();
+</script>
+</body>
+</html>

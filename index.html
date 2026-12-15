@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CliffMap — what your next $1,000 really costs in 2026 US federal tax</title>
+<meta name="description" content="An interactive map of every 2026 US federal tax cliff: the SALT phase-down, the 50% AMT exemption phase-out, the QBI band, IRMAA, NIIT, the 0.9% Medicare surtax, the child tax credit and the ACA 400% cliff. Drag your income and see the real marginal rate on your next $1,000, and how far you are from each cliff.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://looda0608-art.github.io/cliffmap/">
+<meta name="theme-color" content="#0a0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CliffMap">
+<meta property="og:title" content="CliffMap — every 2026 US tax cliff in one chart">
+<meta property="og:description" content="Your next $1,000 can cost 62%. See the real marginal rate for 2026 federal tax — phase-outs, surtaxes and premium cliffs included — and how far you sit from each one.">
+<meta property="og:url" content="https://looda0608-art.github.io/cliffmap/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CliffMap — every 2026 US tax cliff in one chart">
+<meta name="twitter:description" content="Drag your income. See what the next $1,000 actually costs, and how far you are from each 2026 tax cliff.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d12'/%3E%3Cpath d='M4 24 L13 24 L14 14 L20 14 L20 24 L28 24' stroke='%23ffb347' stroke-width='2.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "CliffMap",
+      "url": "https://looda0608-art.github.io/cliffmap/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Interactive 2026 US federal tax cliff map: effective marginal tax rate on your next $1,000, headroom to eight phase-outs and surtaxes, and scenario comparison for bonuses, Roth conversions and side income.",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Effective marginal tax rate curve for 2026",
+        "SALT cap phase-down headroom",
+        "AMT exemption phase-out (50%)",
+        "QBI section 199A phase-in band",
+        "IRMAA Medicare premium cliffs",
+        "NIIT and 0.9% additional Medicare",
+        "Child tax credit and ACA 400% FPL cliffs",
+        "Bonus, Roth conversion and side-income scenarios"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is my marginal tax rate higher than my tax bracket?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your bracket sets the rate on the next dollar of ordinary income, but several provisions shrink as income rises and behave like extra tax on the same dollar. For 2026 a single filer just over $505,000 of MAGI loses 30 cents of state and local tax deduction per extra dollar, which at a 35% bracket adds 10.5 points. Add the 0.9% additional Medicare tax and the next $1,000 costs about 46%. Inside the AMT exemption phase-out each extra dollar adds $1.50 to the AMT base at a 28% rate, a 42% marginal rate before anything else."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the 2026 tax cliffs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The cliffs that move real money for 2026 are the SALT cap phase-down above $505,000 of MAGI (IRC 164(b)(7)), the AMT exemption phase-out at 50 cents per dollar above $500,000 single or $1,000,000 joint (IRC 55(d)), the section 199A QBI phase-in band ($201,750 to $276,750, or $403,500 to $553,500 joint), the 3.8% net investment income tax above $200,000 or $250,000, the 0.9% additional Medicare tax, the IRMAA Medicare premium steps, the child tax credit phase-out, and for marketplace coverage the 400% federal poverty line subsidy cliff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does one extra dollar of income cost at the IRMAA line?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a single filer on Medicare, 2026 modified AGI of $109,001 instead of $109,000 raises the Part B premium by $81.20 a month and the Part D adjustment by $14.50 a month, for 12 months: $1,148.40 for the year. The tier is set by the return filed two years earlier, so the premiums you pay in 2026 depend on your 2024 income."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is CliffMap a tax return or tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CliffMap is an educational calculator for the 2026 federal tax year. It covers federal income tax, self-employment tax, the alternative minimum tax, the net investment income tax, additional Medicare, IRMAA and the premium tax credit. It does not compute state tax, itemized deductions other than SALT and a single other-itemized field, or credits such as the EITC and education credits. Figures are estimates; check them against the forms or a tax professional before acting."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<a class="skip" href="#inputs">Skip to the inputs</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="CliffMap home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25 H12 L13.4 13 H19.6 V25 H29" /></svg>
+      <span>CliffMap</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#map">The map</a>
+      <a href="#headroom">Cliffs</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#method">Method</a>
+    </nav>
+    <span class="chip">Tax year 2026</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">2026 federal tax · United States</p>
+    <h1>Every tax cliff in one chart.<br><span>See what your next $1,000 really costs.</span></h1>
+    <p class="lede">
+      Your bracket is not your marginal rate. Move your income and the line shows the tax, surtax and
+      deduction phase-out that lands on the next $1,000 — then how far you sit from each cliff, in dollars.
+    </p>
+    <div class="hero-actions">
+      <div class="presets" id="presets" role="group" aria-label="Load an example">
+        <button data-preset="w2" type="button">W-2, $250k</button>
+        <button data-preset="business" type="button">Business owner, $300k</button>
+        <button data-preset="family" type="button">Family, $400k joint</button>
+        <button data-preset="retiree" type="button">Retiree, ACA, 65+</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="wrap layout">
+    <form id="inputs" class="panel controls" autocomplete="off">
+      <h2 class="panel-title">Your return</h2>
+
+      <fieldset class="seg" id="status-field">
+        <legend>Filing status</legend>
+        <label><input type="radio" name="status" value="single" checked><span>Single</span></label>
+        <label><input type="radio" name="status" value="mfj"><span>Joint</span></label>
+        <label><input type="radio" name="status" value="mfs"><span>Separate</span></label>
+        <label><input type="radio" name="status" value="hoh"><span>Head of household</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="wages">W-2 wages</label>
+        <div class="input-row">
+          <span class="currency">$</span>
+          <input id="wages" name="wages" type="number" min="0" max="20000000" step="1000" value="250000" inputmode="numeric">
+        </div>
+        <input class="slider" id="wages-slider" type="range" min="0" max="1500000" step="1000" value="250000" aria-label="W-2 wages slider">
+        <p class="hint" id="wages-hint"></p>
+      </div>
+
+      <div class="field">
+        <label for="seIncome">Self-employment / business profit</label>
+        <div class="input-row">
+          <span class="currency">$</span>
+          <input id="seIncome" name="seIncome" type="number" min="0" max="20000000" step="1000" value="0" inputmode="numeric">
+        </div>
+        <div class="inline-checks">
+          <label class="mini"><input type="checkbox" id="seSSTB" checked> Specified service business <span class="q" title="Law, health, consulting, financial services, athletics, performing arts, or consulting. SSTBs lose the QBI deduction entirely above the phase-in band.">?</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="longTermGains">Long-term gains + qualified dividends</label>
+        <div class="input-row">
+          <span class="currency">$</span>
+          <input id="longTermGains" name="longTermGains" type="number" min="0" max="20000000" step="1000" value="0" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="investmentIncome">Interest and non-qualified dividends</label>
+        <div class="input-row">
+          <span class="currency">$</span>
+          <input id="investmentIncome" name="investmentIncome" type="number" min="0" max="20000000" step="1000" value="0" inputmode="numeric">
+        </div>
+        <p class="hint">Investment income for the 3.8% surtax.</p>
+      </div>
+
+      <div class="field">
+        <label for="ordinaryOther">Other ordinary income</label>
+        <div class="input-row">
+          <span class="currency">$</span>
+          <input id="ordinaryOther" name="ordinaryOther" type="number" min="0" max="20000000" step="1000" value="0" inputmode="numeric">
+        </div>
+        <p class="hint">IRA withdrawals, a pension, a Roth conversion. Ordinary income, but not investment income.</p>
+      </div>
+
+      <details class="fold" id="adv-deductions">
+        <summary>Deductions and family</summary>
+        <div class="field">
+          <label for="saltPaid">State and local taxes paid (income + property)</label>
+          <div class="input-row">
+            <span class="currency">$</span>
+            <input id="saltPaid" name="saltPaid" type="number" min="0" step="500" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="otherItemized">Other itemized (mortgage interest, charity)</label>
+          <div class="input-row">
+            <span class="currency">$</span>
+            <input id="otherItemized" name="otherItemized" type="number" min="0" step="500" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field two">
+          <div>
+            <label for="children">Children under 17</label>
+            <input id="children" name="children" type="number" min="0" max="10" step="1" value="0" inputmode="numeric">
+          </div>
+          <div>
+            <label for="dependents">Other dependents</label>
+            <input id="dependents" name="dependents" type="number" min="0" max="10" step="1" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="age65">People 65 or older on this return</label>
+          <select id="age65" name="age65">
+            <option value="0">None</option>
+            <option value="1">One</option>
+            <option value="2">Two (joint)</option>
+          </select>
+        </div>
+      </details>
+
+      <details class="fold" id="adv-work">
+        <summary>Tips, overtime, car loan, business</summary>
+        <div class="field">
+          <label for="tips">Tips included in wages <span class="q" title="The 2026 Schedule 1-A deduction: up to $25,000, phased out by $100 per $1,000 of MAGI over $150,000 ($300,000 joint).">?</span></label>
+          <div class="input-row">
+            <span class="currency">$</span>
+            <input id="tips" name="tips" type="number" min="0" step="500" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="overtime">Qualified overtime included in wages</label>
+          <div class="input-row">
+            <span class="currency">$</span>
+            <input id="overtime" name="overtime" type="number" min="0" step="500" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="carLoanInterest">Car loan interest paid (2025 loan or later)</label>
+          <div class="input-row">
+            <span class="currency">$</span>
+            <input id="carLoanInterest" name="carLoanInterest" type="number" min="0" step="100" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field two">
+          <div>
+            <label for="businessWages">W-2 wages your business pays</label>
+            <input id="businessWages" name="businessWages" type="number" min="0" step="1000" value="0" inputmode="numeric">
+          </div>
+          <div>
+            <label for="businessUBIA">Property basis (UBIA)</label>
+            <input id="businessUBIA" name="businessUBIA" type="number" min="0" step="1000" value="0" inputmode="numeric">
+          </div>
+        </div>
+      </details>
+
+      <details class="fold" id="adv-aca">
+        <summary>Marketplace health coverage</summary>
+        <div class="field">
+          <label class="mini"><input type="checkbox" id="aca"> I buy a marketplace plan</label>
+        </div>
+        <div class="field two">
+          <div>
+            <label for="household">People in the household</label>
+            <input id="household" name="household" type="number" min="1" max="12" step="1" value="1" inputmode="numeric">
+          </div>
+          <div>
+            <label for="acaBenchmark">Benchmark silver premium / yr</label>
+            <input id="acaBenchmark" name="acaBenchmark" type="number" min="0" step="100" value="9000" inputmode="numeric">
+          </div>
+        </div>
+        <p class="hint">Use your marketplace benchmark (second-lowest silver) for the year. The credit disappears entirely above 400% of the poverty line.</p>
+      </details>
+
+      <p class="privacy">Everything runs in your browser. Nothing you type is sent anywhere — the numbers live in the URL only when you share it.</p>
+    </form>
+
+    <div class="results">
+      <div class="panel verdict" id="verdict">
+        <div class="verdict-head">
+          <p class="label">Your next $1,000 of income</p>
+          <p class="big" id="emtr-big">—</p>
+          <p class="sub" id="emtr-sub">—</p>
+        </div>
+        <dl class="stats" id="stats">
+          <div><dt>Marginal bracket</dt><dd id="stat-bracket">—</dd></div>
+          <div><dt>All-in marginal</dt><dd id="stat-marginal">—</dd></div>
+          <div><dt>Federal burden</dt><dd id="stat-burden">—</dd></div>
+          <div><dt>Share of AGI</dt><dd id="stat-share">—</dd></div>
+        </dl>
+        <div class="breakdown" id="breakdown" aria-label="Where the next $1,000 goes"></div>
+        <div class="verdict-actions">
+          <button type="button" id="share">Copy link</button>
+          <button type="button" id="copy-summary">Copy summary</button>
+          <button type="button" id="png">Download card</button>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="chart-head">
+          <div>
+            <h2 class="panel-title">The map</h2>
+            <p class="hint tight">Tax, surtax and phase-out on the next $1,000 of income, by AGI.</p>
+          </div>
+          <div class="ranges" role="group" aria-label="Chart range">
+            <button type="button" data-range="250000">to $250k</button>
+            <button type="button" data-range="800000" class="on">to $800k</button>
+            <button type="button" data-range="1500000">to $1.5M</button>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-box">
+          <canvas id="chart" role="img" aria-label="Effective marginal tax rate by AGI"></canvas>
+          <div class="tooltip" id="tooltip" hidden></div>
+        </div>
+        <div class="legend">
+          <span><i class="sw curve"></i> Cost of the next $1,000</span>
+          <span><i class="sw cliff"></i> Threshold</span>
+          <span><i class="sw you"></i> You, today</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="headroom" class="wrap section">
+    <div class="section-head">
+      <h2>How far you are from each cliff</h2>
+      <p>Ranked by distance from your current AGI. The last column is the part of the next $1,000 that the cliff — not the bracket — is charging you.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="detail-wrap">
+      <details class="fold wide">
+        <summary>Show the whole return, line by line</summary>
+        <table class="ledger" id="ledger"></table>
+      </details>
+    </div>
+  </section>
+
+  <section id="scenarios" class="wrap section">
+    <div class="section-head">
+      <h2>Same return, four what-ifs</h2>
+      <p>Each row adds the amount on top of your current income and prices the whole stack — income tax, AMT, surtaxes, credits and premiums — not just the bracket.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="scenarios" id="scenario-table">
+        <thead>
+          <tr><th scope="col">What if</th><th scope="col">Added</th><th scope="col">Extra cost</th><th scope="col">Per $1,000</th><th scope="col">Crosses</th></tr>
+        </thead>
+        <tbody id="scenario-body"></tbody>
+      </table>
+    </div>
+    <p class="hint tight">A Roth conversion is ordinary income but not investment income, so it escapes the 3.8% surtax — it still moves MAGI for the SALT cap, IRMAA and the premium credit.</p>
+  </section>
+
+  <section id="method" class="wrap section method">
+    <div class="section-head">
+      <h2>What is in the model</h2>
+      <p>Every constant below is a 2026 figure from the statute or the agency that sets it. Where the law is silent or the form leaves a gap, the note says so.</p>
+    </div>
+    <div class="method-grid">
+      <div>
+        <h3>2026 inputs</h3>
+        <ul class="facts">
+          <li><strong>Brackets and standard deduction</strong> — Rev. Proc. 2025-32 §4.01, §4.14: $16,100 single, $32,200 joint, $24,150 head of household; 37% above $640,600 single and $768,700 joint.</li>
+          <li><strong>SALT cap</strong> — $40,400, cut by 30% of MAGI above $505,000, floored at $10,000 (IRC §164(b)(7) as added by P.L. 119-21 §70120). Separate filers get half of each.</li>
+          <li><strong>AMT</strong> — exemption $90,100 / $140,200, phased out at 50 cents per dollar above $500,000 / $1,000,000, 26% to $244,500 of base then 28% (Rev. Proc. 2025-32 §4.10; OBBBA §70107).</li>
+          <li><strong>QBI</strong> — 20%, phase-in band $201,750–$276,750 ($403,500–$553,500 joint), $400 minimum for active QBI of $1,000 or more (§199A; OBBBA §70105).</li>
+          <li><strong>Surtaxes</strong> — 3.8% net investment income above $200,000 / $250,000 (§1411); 0.9% additional Medicare on wages and SE earnings (§3101(b)(2)); Social Security wage base $184,500.</li>
+          <li><strong>IRMAA</strong> — 2026 Part B standard premium $202.90, tiers from $109,000 single / $218,000 joint, top add-on $487.00 Part B and $91.00 Part D a month (CMS, 14 Nov 2025).</li>
+          <li><strong>Child tax credit</strong> — $2,200 a child, $500 other dependents, reduced $50 per $1,000 of MAGI above $200,000 / $400,000, $1,700 refundable (Rev. Proc. 2025-32 §4.05).</li>
+          <li><strong>New 2026 deductions</strong> — tips $25,000, overtime $12,500 ($25,000 joint), car loan interest $10,000, seniors $6,000 each, each with its own phase-out (IRS Schedule 1-A).</li>
+          <li><strong>Premium credit</strong> — 9.96% of income at 400% of the poverty line, no credit above it (Rev. Proc. 2025-25; 2025 HHS guidelines for 2026 coverage).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it does not do</h3>
+        <ul class="facts">
+          <li>No state income tax. State tax you enter is a deduction, not a computation.</li>
+          <li>Itemized deductions are SALT plus one lump figure. No medical, charitable limits, or mortgage interest cap.</li>
+          <li>AMT adjustments are the standard deduction and SALT add-backs only. No ISO exercise, depreciation or private-activity-bond preferences.</li>
+          <li>No Social Security benefit taxation, EITC, education credits, childcare credit, or retirement contribution deductions.</li>
+          <li>Business W-2 wages and property basis are single figures for one trade or business; the QBI $400 minimum is applied only where a deduction otherwise exists.</li>
+          <li>IRMAA uses this year's MAGI as a stand-in for the look-back year (2024 income sets 2026 premiums).</li>
+        </ul>
+        <h3>How the marginal rate is measured</h3>
+        <p class="facts">The curve is the change in total federal burden — income tax, AMT, self-employment tax, surtaxes, IRMAA and net marketplace premium — divided by the change in AGI, measured in $1,000 steps. A cliff that costs $1,148 for one dollar therefore shows as a spike above 100%: the $1,000 bucket it lands in carries the whole jump.</p>
+        <p class="facts">Sources: <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener nofollow">Rev. Proc. 2025-32</a>, <a href="https://www.irs.gov/pub/irs-drop/rp-25-25.pdf" rel="noopener nofollow">Rev. Proc. 2025-25</a>, <a href="https://uscode.house.gov/us/usc/t26/s164/" rel="noopener nofollow">26 U.S.C. §164</a>, <a href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles" rel="noopener nofollow">CMS 2026 Medicare premiums</a>, <a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" rel="noopener nofollow">SSA 2026 fact sheet</a>, <a href="https://www.irs.gov/newsroom/schedule-1-a-additional-deductions-what-to-know-about-the-new-form" rel="noopener nofollow">IRS Schedule 1-A</a>.</p>
+      </div>
+    </div>
+    <p class="updated">Figures checked 2026-12-15 against the sources above. CliffMap is an educational estimate, not tax, legal or investment advice.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <span class="brand small"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25 H12 L13.4 13 H19.6 V25 H29"/></svg><span>CliffMap</span></span>
+      <p>2026 federal tax cliffs, in dollars.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#method">Method &amp; sources</a>
+      <a href="https://github.com/looda0608-art/cliffmap" rel="noopener">Source</a>
+      <a href="mailto:looda0608@gmail.com">Corrections</a>
+    </div>
+  </div>
+  <p class="fine wrap">CliffMap does not store what you enter. Estimates only — no filing, no advice. Not affiliated with the IRS or CMS.</p>
+</footer>
+
+<script src="tax-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
