@@ -477,8 +477,52 @@
     return d;
   }
 
-  function evalAtAGI(inp, targetAGI, guess) {
-    return compute(withDriver(inp, inp.driver, solveDriverForAGI(inp, targetAGI, guess)));
+  // Rebuild the return at a target AGI. Above today's AGI the adjustable driver grows;
+  // below it, income is taken away from the components in a fixed order, so a cliff that
+  // sits under the user's income can still be priced.
+  var REDUCIBLE = ['ordinaryOther', 'investmentIncome', 'longTermGains', 'wages', 'seIncome'];
+
+  function reduceIncome(inp, amount) {
+    var out = {};
+    for (var k in inp) if (Object.prototype.hasOwnProperty.call(inp, k)) out[k] = inp[k];
+    var left = Math.max(0, amount);
+    for (var i = 0; i < REDUCIBLE.length && left > 0; i++) {
+      var key = REDUCIBLE[i];
+      var take = Math.min(left, out[key] || 0);
+      out[key] = (out[key] || 0) - take;
+      left -= take;
+    }
+    return out;
+  }
+
+  function withAGI(inp, targetAGI) {
+    var base = compute(inp);
+    if (Math.abs(targetAGI - base.agi) < 0.5) return inp;
+    if (targetAGI > base.agi) {
+      var d = Math.max(0, driverAmount(inp) + (targetAGI - base.agi));
+      for (var i = 0; i < 12; i++) {
+        var o = compute(withDriver(inp, inp.driver, d));
+        var gap = targetAGI - o.agi;
+        if (Math.abs(gap) < 0.05) break;
+        d = Math.max(0, d + gap);
+      }
+      return withDriver(inp, inp.driver, d);
+    }
+    var amount = base.agi - targetAGI;
+    var best = reduceIncome(inp, amount);
+    for (var j = 0; j < 12; j++) {
+      var cand = reduceIncome(inp, amount);
+      var o2 = compute(cand);
+      var gap2 = targetAGI - o2.agi;
+      best = cand;
+      if (Math.abs(gap2) < 0.05) break;
+      amount = Math.max(0, amount - gap2);
+    }
+    return best;
+  }
+
+  function evalAtAGI(inp, targetAGI) {
+    return compute(withAGI(inp, targetAGI));
   }
 
   function costAtAGI(inp, targetAGI) {
@@ -787,19 +831,18 @@
     var inp = normalize(rawInput);
     var xMax = opts.xMax || 800000;
     var step = xMax > 900000 ? 2000 : 1000;
-    // With no self-employment income, AGI moves one-for-one with wages, so the grid is exact.
+    // With no self-employment income, AGI moves one-for-one with wages above the floor,
+    // so those points are exact without solving.
     var fast = inp.seIncome === 0 && inp.driver === 'wages';
     var agiFloor = fast ? compute(withDriver(inp, 'wages', 0)).agi : 0;
-    var guess = null;
     var pts = [];
     var prev = null;
     for (var x = 0; x <= xMax + step; x += step) {
       var o;
-      if (fast) {
-        o = compute(withDriver(inp, 'wages', Math.max(0, x - agiFloor)));
+      if (fast && x >= agiFloor) {
+        o = compute(withDriver(inp, 'wages', x - agiFloor));
       } else {
-        o = evalAtAGI(inp, x, guess);
-        guess = driverAmount(o.input) + (x - o.agi);
+        o = evalAtAGI(inp, x);
       }
       if (prev) {
         var dA = o.agi - prev.agi;
@@ -825,7 +868,7 @@
     povertyLine: povertyLine,
     acaApplicablePercent: acaApplicablePercent,
     irmmaMonthly: irmmaMonthly,
-    evalAtAGI: evalAtAGI,
+    evalAtAGI: evalAtAGI, withAGI: withAGI,
     costAtAGI: costAtAGI,
     marginalAt: marginalAt,
     solveDriverForAGI: solveDriverForAGI,
