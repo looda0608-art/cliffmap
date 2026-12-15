@@ -391,7 +391,7 @@
 
     // area
     var grad = ctx.createLinearGradient(0, pad.t, 0, h - pad.b);
-    grad.addColorStop(0, 'rgba(72,209,192,.28)');
+    grad.addColorStop(0, opt.compact ? 'rgba(72,209,192,.18)' : 'rgba(72,209,192,.28)');
     grad.addColorStop(1, 'rgba(72,209,192,0)');
     ctx.beginPath();
     ctx.moveTo(X(opt.series[0].x), Y(yBot));
