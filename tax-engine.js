@@ -461,9 +461,13 @@
   // Solve for the driver amount that produces a given AGI. AGI moves with the driver at a
   // slope of about 1 (exactly 1 except where the Social Security wage base splits wages and
   // SE earnings), so a Newton step with slope 1 converges in a few passes.
-  function solveDriverForAGI(inp, targetAGI) {
-    var base = compute(inp);
-    var d = Math.max(0, driverAmount(inp) + (targetAGI - base.agi));
+  function solveDriverForAGI(inp, targetAGI, guess) {
+    var d;
+    if (typeof guess === 'number' && isFinite(guess)) d = Math.max(0, guess);
+    else {
+      var base = compute(inp);
+      d = Math.max(0, driverAmount(inp) + (targetAGI - base.agi));
+    }
     for (var i = 0; i < 10; i++) {
       var o = compute(withDriver(inp, inp.driver, d));
       var gap = targetAGI - o.agi;
@@ -473,8 +477,8 @@
     return d;
   }
 
-  function evalAtAGI(inp, targetAGI) {
-    return compute(withDriver(inp, inp.driver, solveDriverForAGI(inp, targetAGI)));
+  function evalAtAGI(inp, targetAGI, guess) {
+    return compute(withDriver(inp, inp.driver, solveDriverForAGI(inp, targetAGI, guess)));
   }
 
   function costAtAGI(inp, targetAGI) {
@@ -776,26 +780,32 @@
    * chart series
    * ---------------------------------------------------------------- */
 
-  // Sample the EMTR curve. x is AGI; y is the burden on the next $1,000, as a ratio.
+  // Sample the EMTR curve on a $1,000 grid of AGI: each point is the burden carried by
+  // exactly one $1,000 of AGI, which keeps the many $1,000-step phase-outs from aliasing.
   function curve(rawInput, opts) {
     opts = opts || {};
     var inp = normalize(rawInput);
     var xMax = opts.xMax || 800000;
-    var n = opts.samples || 1000;
-    var driverMax = solveDriverForAGI(inp, xMax);
+    var step = xMax > 900000 ? 2000 : 1000;
+    // With no self-employment income, AGI moves one-for-one with wages, so the grid is exact.
+    var fast = inp.seIncome === 0 && inp.driver === 'wages';
+    var agiFloor = fast ? compute(withDriver(inp, 'wages', 0)).agi : 0;
+    var guess = null;
     var pts = [];
-    var prevAgi = null, prevCost = null;
-    for (var i = 0; i <= n; i++) {
-      var d = driverMax * i / n;
-      var o = compute(withDriver(inp, inp.driver, d));
-      if (prevAgi !== null) {
-        var dA = o.agi - prevAgi;
-        if (dA > 1) {
-          pts.push({ x: (o.agi + prevAgi) / 2, y: (o.totalBurden - prevCost) / dA });
-        }
+    var prev = null;
+    for (var x = 0; x <= xMax + step; x += step) {
+      var o;
+      if (fast) {
+        o = compute(withDriver(inp, 'wages', Math.max(0, x - agiFloor)));
+      } else {
+        o = evalAtAGI(inp, x, guess);
+        guess = driverAmount(o.input) + (x - o.agi);
       }
-      prevAgi = o.agi;
-      prevCost = o.totalBurden;
+      if (prev) {
+        var dA = o.agi - prev.agi;
+        if (dA > 1) pts.push({ x: (o.agi + prev.agi) / 2, y: (o.totalBurden - prev.totalBurden) / dA });
+      }
+      prev = o;
     }
     return pts;
   }

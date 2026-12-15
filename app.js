@@ -215,11 +215,14 @@
     cliffs.slice(0, 8).forEach(function (c, i) {
       var near = Math.abs(c.distance) < 15000;
       var cls = c.distance < 0 ? 'past' : (near ? 'near' : 'far');
-      var head = c.distance >= 0 ? money(c.distance) + ' to go' : 'past by ' + money(-c.distance);
+      var head = Math.abs(c.distance) < 500 ? 'at the line'
+        : c.distance > 0 ? money(c.distance) + ' to go' : 'past by ' + money(-c.distance);
       var premium = c.premiumPer1000;
       var premiumText = Math.abs(premium) < 5
         ? 'No extra charge beyond the ordinary rate.'
-        : '<b>' + money(premium) + '</b> per $1,000 past the line, above the ordinary rate.';
+        : premium > 0
+          ? '<b>+' + money(premium) + '</b> per $1,000 past the line, above the ordinary rate.'
+          : '<b>' + money(premium) + '</b> per $1,000 past the line — the extra charge ends here.';
       var card = document.createElement('article');
       card.className = 'card ' + cls;
       card.innerHTML =
@@ -348,7 +351,7 @@
       if (p.y > maxY) maxY = p.y;
       if (p.y < minY) minY = p.y;
     });
-    var yTop = Math.min(1.3, Math.max(0.6, Math.ceil(maxY * 10) / 10));
+    var yTop = Math.min(1.3, Math.max(0.5, Math.ceil(maxY * 10) / 10));
     var yBot = Math.min(0, Math.floor(minY * 20) / 20);
 
     function X(v) { return pad.l + Math.max(0, Math.min(1, v / opt.xMax)) * plotW; }
@@ -410,23 +413,26 @@
     });
 
     // cliff markers
-    var lastLabelX = -999;
-    (opt.cliffs || []).forEach(function (c, i) {
-      if (c.agiAt > opt.xMax || i >= 8) return;
+    var marks = (opt.cliffs || []).slice(0, 8).filter(function (c) { return c.agiAt <= opt.xMax; });
+    marks.forEach(function (c) {
       var x = X(c.agiAt);
       ctx.save();
       ctx.setLineDash([3, 4]);
-      ctx.strokeStyle = 'rgba(255,179,71,.5)';
+      ctx.strokeStyle = 'rgba(255,179,71,.45)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
       ctx.restore();
-      if (x - lastLabelX > 16) {
-        ctx.fillStyle = 'rgba(255,179,71,.9)';
-        ctx.textAlign = 'center';
-        ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.fillText(String(i + 1), x, pad.t - 9);
-        lastLabelX = x;
-      }
+    });
+    var lastLabelX = -999;
+    marks.slice().sort(function (a, b) { return a.agiAt - b.agiAt; }).forEach(function (c) {
+      var x = X(c.agiAt);
+      if (x - lastLabelX < 15) return;
+      var idx = opt.cliffs.indexOf(c) + 1;
+      ctx.fillStyle = 'rgba(255,179,71,.92)';
+      ctx.textAlign = 'center';
+      ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(String(idx), x, pad.t - 9);
+      lastLabelX = x;
     });
 
     // current position
