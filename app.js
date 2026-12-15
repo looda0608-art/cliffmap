@@ -357,7 +357,7 @@
       if (p.y < minY) minY = p.y;
     });
     var yTop = Math.min(1.5, Math.max(0.5, Math.ceil(maxY * 10) / 10));
-    var yBot = Math.max(-1, Math.min(0, Math.floor(minY * 20) / 20));
+    var yBot = opt.compact ? 0 : Math.max(-1, Math.min(0, Math.floor(minY * 20) / 20));
 
     function X(v) { return pad.l + Math.max(0, Math.min(1, v / opt.xMax)) * plotW; }
     function Y(v) { return pad.t + (1 - (Math.max(yBot, Math.min(yTop, v)) - yBot) / (yTop - yBot)) * plotH; }
@@ -402,7 +402,7 @@
     ctx.fill();
 
     // curve, split where it overflows the top
-    ctx.lineWidth = 2;
+    ctx.lineWidth = opt.compact ? 1.6 : 2;
     ctx.lineJoin = 'round';
     var prev = null;
     opt.series.forEach(function (p) {
