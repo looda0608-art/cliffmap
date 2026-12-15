@@ -510,7 +510,7 @@
       cite: 'IRC §164(b)(7)(B)',
       measure: 'agi', kind: 'ramp',
       threshold: function (o) { return saltThreshold(o.input.status); },
-      applies: function (o) { return o.input.saltPaid > SALT.floor; },
+      applies: function (o) { return o.usingItemized && o.input.saltPaid > SALT.floor; },
       blurb: 'Every $1,000 of MAGI above the threshold removes $300 of the state and local tax deduction.'
     },
     {
@@ -519,7 +519,7 @@
       cite: 'IRC §164(b)(7)(B)(iii)',
       measure: 'agi', kind: 'ramp',
       threshold: function (o) { return saltThreshold(o.input.status) + (SALT.cap - SALT.floor) / SALT.rate; },
-      applies: function (o) { return o.input.saltPaid > SALT.floor; },
+      applies: function (o) { return o.usingItemized && o.input.saltPaid > SALT.floor; },
       blurb: 'Past this line the phase-down stops biting: the cap stays at $10,000.'
     },
     {

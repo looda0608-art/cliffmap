@@ -38,6 +38,7 @@
   var report = null;
   var series = [];
   var xMax = 800000;
+  var rangeLocked = false;
   var frame = null;
 
   /* ------------------------------------------------------------ state */
@@ -141,8 +142,17 @@
     frame = requestAnimationFrame(function () { frame = null; drawAll(); });
   }
 
+  function autoRange(agi) {
+    if (rangeLocked) return;
+    var want = agi > 820000 ? 1500000 : (agi > 0 && agi < 120000 ? 250000 : 800000);
+    if (want === xMax && series.length) return;
+    xMax = want;
+    $$('.ranges button').forEach(function (b) { b.classList.toggle('on', parseFloat(b.dataset.range) === xMax); });
+  }
+
   function drawAll() {
     report = E.cliffReport(state);
+    autoRange(report.current.agi);
     var cur = report.current;
 
     var bucket = E.marginalAt(state, cur, 1000);
@@ -359,13 +369,14 @@
     var xStep = niceStep(opt.xMax, opt.compact ? 4 : 6);
     for (var gx = 0; gx <= opt.xMax + 1e-9; gx += xStep) {
       var x = X(gx);
+      var showLabel = gx > 0;
       ctx.strokeStyle = 'rgba(29,40,54,.55)';
       ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
       ctx.fillStyle = 'rgba(147,163,184,.7)';
       ctx.textAlign = 'center';
       var label = gx >= 1000000 ? '$' + (gx / 1000000).toFixed(1).replace(/\.0$/, '') + 'M'
         : gx >= 1000 ? '$' + Math.round(gx / 1000) + 'k' : '$' + gx;
-      ctx.fillText(label, x, h - pad.b + 14);
+      if (showLabel) ctx.fillText(label, x, h - pad.b + 14);
     }
 
     if (!opt.series.length) return null;
@@ -613,6 +624,7 @@
     btn.addEventListener('click', function () {
       $$('.ranges button').forEach(function (b) { b.classList.toggle('on', b === btn); });
       xMax = parseFloat(btn.dataset.range);
+      rangeLocked = true;
       series = E.curve(state, { xMax: xMax, samples: xMax > 900000 ? 1300 : 950 });
       drawChart();
     });
@@ -621,6 +633,7 @@
   $$('#presets button').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var preset = PRESETS[btn.dataset.preset];
+      rangeLocked = false;
       var s = defaultState();
       Object.keys(preset).forEach(function (k) { s[k] = preset[k]; });
       state = s;
@@ -637,7 +650,7 @@
 
   window.addEventListener('hashchange', function () {
     var s = readHash();
-    if (s) { state = s; writeForm(s); schedule(); }
+    if (s) { state = s; rangeLocked = false; writeForm(s); schedule(); }
   });
 
   /* ------------------------------------------------------------ boot */
