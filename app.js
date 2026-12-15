@@ -351,8 +351,8 @@
       if (p.y > maxY) maxY = p.y;
       if (p.y < minY) minY = p.y;
     });
-    var yTop = Math.min(1.3, Math.max(0.5, Math.ceil(maxY * 10) / 10));
-    var yBot = Math.min(0, Math.floor(minY * 20) / 20);
+    var yTop = Math.min(1.5, Math.max(0.5, Math.ceil(maxY * 10) / 10));
+    var yBot = Math.max(-1, Math.min(0, Math.floor(minY * 20) / 20));
 
     function X(v) { return pad.l + Math.max(0, Math.min(1, v / opt.xMax)) * plotW; }
     function Y(v) { return pad.t + (1 - (Math.max(yBot, Math.min(yTop, v)) - yBot) / (yTop - yBot)) * plotH; }
@@ -360,7 +360,7 @@
     // grid
     ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.textBaseline = 'middle';
-    var yStep = yTop > 1 ? 0.2 : 0.1;
+    var yStep = niceStep(yTop - yBot, 5);
     for (var gy = yBot; gy <= yTop + 1e-9; gy += yStep) {
       var y = Y(gy);
       ctx.strokeStyle = Math.abs(gy) < 1e-9 ? 'rgba(147,163,184,.35)' : 'rgba(29,40,54,.85)';

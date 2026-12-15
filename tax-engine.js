@@ -375,12 +375,17 @@
     var acaSubsidy = 0, acaNetPremium = 0, acaCliffAt = fpl * 4;
     if (inp.aca) {
       if (fplRatio < 1.0) {
-        acaSubsidy = 0; // below 100% FPL: Medicaid-eligible, no PTC
-      } else if (fplRatio <= 4.0) {
-        var required = acaApplicablePercent(fplRatio) * agi;
-        acaSubsidy = Math.max(0, inp.acaBenchmark - required);
+        // Below 100% of the poverty line the household is Medicaid-eligible, not a marketplace
+        // customer, so no marketplace premium is modeled there.
+        acaSubsidy = 0;
+        acaNetPremium = 0;
+      } else {
+        if (fplRatio <= 4.0) {
+          var required = acaApplicablePercent(fplRatio) * agi;
+          acaSubsidy = Math.max(0, inp.acaBenchmark - required);
+        }
+        acaNetPremium = Math.max(0, inp.acaBenchmark - acaSubsidy);
       }
-      acaNetPremium = Math.max(0, inp.acaBenchmark - acaSubsidy);
     }
 
     /* --- totals --- */
@@ -846,7 +851,7 @@
       }
       if (prev) {
         var dA = o.agi - prev.agi;
-        if (dA > 1) pts.push({ x: (o.agi + prev.agi) / 2, y: (o.totalBurden - prev.totalBurden) / dA });
+        if (dA > step * 0.6) pts.push({ x: (o.agi + prev.agi) / 2, y: (o.totalBurden - prev.totalBurden) / dA });
       }
       prev = o;
     }
