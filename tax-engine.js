@@ -562,7 +562,12 @@
       name: 'SALT cap starts shrinking',
       cite: 'IRC §164(b)(7)(B)',
       measure: 'agi', kind: 'ramp',
-      threshold: function (o) { return saltThreshold(o.input.status); },
+      // The cap only starts biting once it falls below what this filer actually paid.
+      threshold: function (o) {
+        var base = saltThreshold(o.input.status);
+        var paid = Math.min(o.input.saltPaid, SALT.cap);
+        return Math.max(base, base + (SALT.cap - paid) / SALT.rate);
+      },
       applies: function (o) { return o.usingItemized && o.input.saltPaid > SALT.floor; },
       blurb: 'Every $1,000 of MAGI above the threshold removes $300 of the state and local tax deduction.'
     },

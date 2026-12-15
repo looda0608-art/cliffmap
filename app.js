@@ -220,7 +220,7 @@
       var premium = c.premiumPer1000;
       var premiumText;
       if (Math.abs(premium) < 5) {
-        premiumText = 'No extra charge beyond the ordinary rate.';
+        premiumText = 'No extra charge at this income — the line does not change your bill.';
       } else if (premium > 0) {
         premiumText = c.distance < 0
           ? '<b>+' + money(premium) + '</b> per $1,000 at that line — you are already past it.'
