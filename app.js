@@ -612,7 +612,7 @@
     ctx.font = '500 13px ui-monospace, Menlo, monospace';
     ctx.fillText('Marginal cost of the next $1,000, by AGI · estimates, not tax advice', 64, 596);
     ctx.textAlign = 'right';
-    ctx.fillText('looda0608-art.github.io/cliffmap', W - 64, 596);
+    ctx.fillText('loodatools.com/cliffmap', W - 64, 596);
     ctx.textAlign = 'left';
     return c;
   }

@@ -55,7 +55,7 @@ retirement contributions. See the Method section of the page.
 ## Deploy
 
 `deploy.py` (outside this folder) pushes the folder to `looda0608-art/cliffmap` through the
-GitHub API and enables Pages. Live at <https://looda0608-art.github.io/cliffmap/>.
+GitHub API and enables Pages. Live at <https://loodatools.com/cliffmap/>.
 
 ## License
 
