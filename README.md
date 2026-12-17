@@ -57,6 +57,28 @@ retirement contributions. See the Method section of the page.
 `deploy.py` (outside this folder) pushes the folder to `looda0608-art/cliffmap` through the
 GitHub API and enables Pages. Live at <https://loodatools.com/cliffmap/>.
 
+## Live tool & hubs
+
+**https://loodatools.com/cliffmap/** — free, no sign-up. The whole tax engine runs in the page: the income you drag never leaves the browser.
+
+Part of [LoodaTools](https://loodatools.com/) — free, browser-local calculators and file tools. [English hub](https://loodatools.com/en/) · [한국어 허브](https://loodatools.com/) · [About](https://loodatools.com/about.html) · [Privacy](https://loodatools.com/privacy.html)
+
+## Related calculators
+
+| Calculator | Live | What it pairs with |
+|---|---|---|
+| Roth conversion + IRMAA optimizer | https://loodatools.com/roth-irmaa-optimizer/ | act on the bracket and IRMAA cliffs this chart shows |
+| ACA MAGI & 400% FPL cliff | https://loodatools.com/aca-magi-cliff/ | the subsidy cliff in detail |
+| PlanCliff — health plan cost curve | https://loodatools.com/plancliff/ | the premium side of the same income range |
+| Tax-loss harvesting | https://loodatools.com/tax-harvest/ | realize a loss to stay under a cliff |
+| QBI × bonus depreciation | https://loodatools.com/qbi-bonus-depreciation/ | the §199A band, decided before year-end |
+
+## Keywords
+
+**English:** US tax cliff calculator 2026, marginal tax cliff chart, SALT cap phase-down, AMT exemption phase-out, QBI band graphic, IRMAA cliff, NIIT and 0.9% Medicare surtax, child credit phase-out, ACA subsidy cliff, effective marginal rate on extra income, tax planning visualization, no sign-up tax calculator
+
+**한국어:** 미국 세금 절벽 지도, 2026 연방세 구간, 한계세율 계산, SALT 공제 축소, AMT 면제액, QBI 구간, IRMAA 절벽, ACA 보조금 절벽, 세금 시각화, 무가입 계산기
+
 ## License
 
 Code: MIT. The page text and the 2026 figures may be reused with attribution.
