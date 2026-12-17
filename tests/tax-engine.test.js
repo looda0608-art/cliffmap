@@ -235,6 +235,16 @@ eq('QBI $400 minimum for a small active business',
     T.compute({ status: 'single', wages: 120000, carLoanInterest: 10000 }).schedule1AItems.car, 6000);
   eq('Car loan interest full under the joint threshold',
     T.compute({ status: 'mfj', wages: 150000, carLoanInterest: 10000 }).schedule1AItems.car, 10000);
+  // IRC §163(h)(4)(C)(ii)(I): $200 for each $1,000 "or portion thereof" — Schedule 1-A line 28
+  // rounds the excess up, unlike the tips and overtime lines, which count whole $1,000s only.
+  eq('Car loan phase-out rounds a partial $1,000 up',
+    T.compute({ status: 'single', wages: 100400, carLoanInterest: 10000 }).schedule1AItems.car, 9800);
+  eq('...and one dollar over the line already costs $200',
+    T.compute({ status: 'single', wages: 100001, carLoanInterest: 10000 }).schedule1AItems.car, 9800);
+  eq('...while exactly at the threshold costs nothing',
+    T.compute({ status: 'single', wages: 100000, carLoanInterest: 10000 }).schedule1AItems.car, 10000);
+  ok('Tips still count whole $1,000s only',
+    T.compute({ status: 'single', wages: 150400, tips: 25000 }).schedule1AItems.tips === 25000);
 }
 {
   eq('Senior deduction phases out at 6%', T.compute({ status: 'single', wages: 100000, age65: 1 }).schedule1AItems.senior, 4500, 0.5);

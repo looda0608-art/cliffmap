@@ -149,10 +149,14 @@
     return overlap(start, end, z, t) * 0.15 + overlap(start, end, t, Infinity) * 0.20;
   }
 
-  function stampSchedule1A(amount, cap, phaseStart, stepPer1000, magi) {
+  /* Phase-out steps. Tips and overtime count only whole $1,000 steps (the form rounds
+     down), while car loan interest is reduced "for each $1,000 (or portion thereof)" —
+     IRC §163(h)(4)(C)(ii)(I) — so the form rounds that one up. */
+  function stampSchedule1A(amount, cap, phaseStart, stepPer1000, magi, roundUp) {
     var ded = Math.min(Math.max(0, amount), cap);
     if (magi > phaseStart) {
-      var steps = Math.floor((magi - phaseStart) / 1000);
+      var x = (magi - phaseStart) / 1000;
+      var steps = roundUp ? Math.ceil(x - 1e-9) : Math.floor(x + 1e-9);
       ded = Math.max(0, ded - steps * stepPer1000);
     }
     return ded;
@@ -270,7 +274,7 @@
     }
     if (inp.carLoanInterest > 0) {
       carDed = stampSchedule1A(inp.carLoanInterest, S1A.carCap,
-        marriedJoint ? S1A.carPhaseStart.mfj : S1A.carPhaseStart.other, S1A.carStep, agi);
+        marriedJoint ? S1A.carPhaseStart.mfj : S1A.carPhaseStart.other, S1A.carStep, agi, true);
     }
     if (inp.age65 > 0 && st !== 'mfs') {
       var seniorFloor = marriedJoint ? S1A.seniorPhaseStart.mfj : S1A.seniorPhaseStart.other;
