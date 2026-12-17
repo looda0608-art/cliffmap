@@ -88,6 +88,38 @@
   ]
 }
 </script>
+<style id="dens-css">
+.dens-answer{max-width:1080px;margin:18px auto 0;padding:14px 18px;border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.08);line-height:1.6;font-size:15.5px}
+.dens-answer p{margin:0 0 8px}
+.dens-answer p:last-child{margin-bottom:0}
+.dens-answer .dens-no{font-size:14.2px;opacity:.92}
+.dens-block{max-width:1080px;margin:26px auto 0;padding:20px 22px;box-sizing:border-box;border:1px solid rgba(127,127,127,.35);border-radius:16px;background:rgba(127,127,127,.06)}
+.dens-block h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+.dens-block h3{margin:18px 0 6px;font-size:16.5px}
+.dens-block p,.dens-block li{font-size:14.8px;line-height:1.62}
+.dens-block ul{padding-left:20px;margin:6px 0 10px}
+.dens-block a{text-decoration:underline;text-underline-offset:2px}
+.dens-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px}
+.dens-tbl{width:100%;border-collapse:collapse;font-size:13.8px;line-height:1.45;min-width:560px}
+.dens-tbl th,.dens-tbl td{border:1px solid rgba(127,127,127,.35);padding:7px 9px;text-align:left;vertical-align:top}
+.dens-tbl thead th{background:rgba(127,127,127,.14);font-weight:700;white-space:nowrap}
+.dens-tbl tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.dens-note{font-size:12.6px;opacity:.72;margin:4px 0 0}
+.dens-src{font-size:13.6px;line-height:1.7;margin:10px 0 0}
+.dens-src a{text-decoration:underline;text-underline-offset:2px}
+.dens-assume{max-width:1080px;margin:26px auto 0;padding:16px 20px;box-sizing:border-box;border:1px dashed rgba(127,127,127,.55);border-radius:14px;background:rgba(127,127,127,.05);font-size:13.8px;line-height:1.6}
+.dens-assume h2{font-size:16px;margin:0 0 6px}
+.dens-assume ul{margin:4px 0 0;padding-left:20px}
+.dens-assume li{margin:0 0 3px}
+.dens-more{max-width:1080px;margin:26px auto 0;padding:0 0 4px;font-size:14.8px;line-height:1.7}
+.dens-more h2{font-size:18px;margin:0 0 6px}
+.dens-more a{text-decoration:underline;text-underline-offset:2px}
+.ad-slot{margin:26px auto;clear:both;text-align:center;max-width:1080px}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:600px){.ad-slot:not([hidden]){min-height:250px}}
+@media(max-width:560px){.dens-block{padding:16px 14px}.dens-answer{padding:12px 14px}}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -96,6 +128,7 @@
   gtag('js', new Date());
   gtag('config', 'G-T49T0RE5WC');
 </script>
+
 </head>
 <body>
 <a class="skip" href="#inputs">Skip to the inputs</a>
@@ -133,6 +166,12 @@
       </div>
     </div>
   </section>
+
+<section class="dens-answer" aria-label="Short answer">
+  <p><strong>Short answer.</strong> Your bracket is not your marginal rate. In 2026 one more $1,000 can carry income tax, the <strong>3.8% NIIT</strong>, the <strong>0.9% Additional Medicare Tax</strong>, a Child Tax Credit phase-out ($50 per $1,000 above $200,000 single / $400,000 joint), a <strong>SALT cap phase-down</strong> (30&cent; per dollar above $505,000 of MAGI), a QBI phase-in, an AMT exemption phase-out or an <strong>IRMAA cliff</strong> &mdash; at once. A single filer with $220,000 of wages and two children pays <strong>$379 on the next $1,000 &mdash; 37.9% against a 32% bracket</strong>. A single owner with $54,000 of Schedule C profit who adds $15,000 sees AGI rise from $50,185 to $64,125, the $2,502 marketplace premium tax credit fall to $0 at the $62,600 ACA cliff, and $5,959 of federal cost land on that $15,000 &mdash; an average 39.7% rate.</p>
+  <p class="dens-no"><strong>Don&rsquo;t use this calculator if</strong> you need state income tax computed (state tax is only a SALT input here), itemized deductions beyond SALT + one lump sum, or Social Security benefit taxation, EITC, education / childcare credits or retirement-contribution deductions modeled.</p>
+</section>
+<div class="ad-slot" data-ad-slot="top" hidden></div>
 
   <section id="map" class="wrap layout">
     <form id="inputs" class="panel controls" autocomplete="off">
@@ -331,7 +370,10 @@
     </div>
   </section>
 
-  <section id="headroom" class="wrap section">
+  <div class="ad-slot" data-ad-slot="result" hidden></div>
+
+
+<section id="headroom" class="wrap section">
     <div class="section-head">
       <h2>How far you are from each cliff</h2>
       <p>Ranked by distance from your current AGI. The last column is the part of the next $1,000 that the cliff — not the bracket — is charging you.</p>
@@ -361,7 +403,46 @@
     <p class="hint tight">A Roth conversion is ordinary income but not investment income, so it escapes the 3.8% surtax — it still moves MAGI for the SALT cap, IRMAA and the premium credit.</p>
   </section>
 
-  <section id="method" class="wrap section method">
+  <section class="dens-block" id="traps" aria-labelledby="trapsTitle">
+  <h2 id="trapsTitle">Three 2026 cliffs in real dollars</h2>
+  <h3>1 &middot; Schedule C revenue +$15,000 across the ACA cliff</h3>
+  <p>Single owner, $54,000 of Schedule C profit, a marketplace plan with a $7,500 benchmark premium. Add $15,000 of
+  revenue: AGI rises from $50,185 to $64,125, past the <strong>$62,600</strong> 400% FPL cliff for 2026 coverage, so the
+  $2,502 premium tax credit becomes $0. Total federal burden (income tax, SE tax and lost credit) rises by
+  <strong>$5,959</strong> on the $15,000 &mdash; an average <strong>39.7%</strong> marginal rate while the bracket says 22% or 24%.</p>
+  <h3>2 &middot; The IRMAA cliff: $1,148.40 for one dollar</h3>
+  <p>Single filer on Medicare, 2026 MAGI of $109,000 vs $109,001. One dollar over the first threshold raises the Part B
+  premium by $81.20 a month and the Part D adjustment by $14.50 a month, for 12 months: <strong>$1,148.40</strong> for the
+  year &mdash; the spike above 100% on the map. The tier is set by the return filed two years earlier.</p>
+  <h3>3 &middot; The SALT phase-down stacks on the bracket</h3>
+  <p>Above <strong>$505,000</strong> of MAGI the SALT cap falls 30&cent; per extra dollar, never below $10,000. At the 35%
+  bracket, the next $1,000 of income adds $350 of bracket tax plus $105 from the $300 of lost SALT deduction &mdash;
+  <strong>$455, or 45.5%</strong> &mdash; before the 3.8% NIIT on any investment income.</p>
+  <h3>The 2026 cliffs, where they start, and what they cost</h3>
+  <div class="dens-scroll">
+  <table class="dens-tbl">
+    <thead><tr><th>Cliff</th><th>Starts at (2026)</th><th>What the next $1,000 costs</th></tr></thead>
+    <tbody>
+      <tr><td>ACA 400% FPL cliff</td><td>MAGI $62,600 single / $128,600 family of 4</td><td>The whole premium tax credit &mdash; $1 over means $0</td></tr>
+      <tr><td>Senior deduction phase-out</td><td>MAGI $75,000 single / $150,000 joint</td><td>6% of the $6,000 deduction per person ($60 per $1,000)</td></tr>
+      <tr><td>Medicare IRMAA &mdash; first tier</td><td>MAGI $109,000 single / $218,000 joint</td><td>$1,148.40 a year per person (cliff, not phase-in)</td></tr>
+      <tr><td>Child Tax Credit phase-out</td><td>MAGI $200,000 single / $400,000 joint</td><td>$50 per $1,000 (5 points)</td></tr>
+      <tr><td>3.8% NIIT</td><td>MAGI $200,000 single / $250,000 joint</td><td>3.8 points on investment income</td></tr>
+      <tr><td>0.9% Additional Medicare</td><td>Wages / SE $200,000 single / $250,000 joint</td><td>0.9 points</td></tr>
+      <tr><td>QBI &sect;199A phase-in</td><td>$201,750&ndash;$276,750 single / $403,500&ndash;$553,500 joint</td><td>W-2 wage limit and SSTB exclusion phase in</td></tr>
+      <tr><td>AMT exemption phase-out</td><td>$500,000 single / $1,000,000 joint</td><td>50&cent; of exemption lost per dollar &rarr; about 13&ndash;14 points</td></tr>
+      <tr><td>SALT cap phase-down</td><td>MAGI $505,000 single or joint ($252,500 MFS)</td><td>30&cent; of SALT deduction lost &rarr; 10.5 points at 35%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dens-note">Sources: Rev. Proc. 2025-32, Rev. Proc. 2025-25, IRC &sect;164(b)(7), &sect;1411, &sect;199A, CMS 2026 Medicare fact sheet, IRS Schedule 1-A. The ACA cliff uses 2025 HHS guidelines for 2026 coverage.</p>
+  <p>Model one cliff on its own: <a href="https://loodatools.com/aca-magi-cliff/">ACA MAGI 400% FPL calculator</a>,
+  <a href="https://loodatools.com/roth-irmaa-optimizer/">Roth conversion + IRMAA cliff optimizer</a>,
+  <a href="https://loodatools.com/salt-bunching/">SALT + charitable bunching optimizer</a> and
+  <a href="https://loodatools.com/qbi-bonus-depreciation/">QBI &times; bonus depreciation</a>.</p>
+</section>
+
+<section id="method" class="wrap section method">
     <div class="section-head">
       <h2>What is in the model</h2>
       <p>Every constant below is a 2026 figure from the statute or the agency that sets it. Where the law is silent or the form leaves a gap, the note says so.</p>
@@ -398,6 +479,43 @@
     </div>
     <p class="updated">Figures checked 2026-12-15 against the sources above. CliffMap is an educational estimate, not tax, legal or investment advice.</p>
   </section>
+<section class="dens-block" id="faq" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">Frequently asked questions</h2>
+  <details><summary>Why is my marginal tax rate higher than my tax bracket?</summary>
+    <p>Your bracket sets the rate on the next dollar of ordinary income, but several provisions shrink as income rises and behave like extra tax on the same dollar. For 2026 a single filer just over $505,000 of MAGI loses 30 cents of state and local tax deduction per extra dollar, which at a 35% bracket adds 10.5 points. Add the 0.9% additional Medicare tax and the next $1,000 costs about 46%. Inside the AMT exemption phase-out each extra dollar adds $1.50 to the AMT base at a 28% rate, a 42% marginal rate before anything else.</p>
+  </details>
+  <details><summary>What are the 2026 tax cliffs?</summary>
+    <p>The cliffs that move real money for 2026 are the SALT cap phase-down above $505,000 of MAGI (IRC 164(b)(7)), the AMT exemption phase-out at 50 cents per dollar above $500,000 single or $1,000,000 joint (IRC 55(d)), the section 199A QBI phase-in band ($201,750 to $276,750, or $403,500 to $553,500 joint), the 3.8% net investment income tax above $200,000 or $250,000, the 0.9% additional Medicare tax, the IRMAA Medicare premium steps, the child tax credit phase-out, and for marketplace coverage the 400% federal poverty line subsidy cliff.</p>
+  </details>
+  <details><summary>How much does one extra dollar of income cost at the IRMAA line?</summary>
+    <p>For a single filer on Medicare, 2026 modified AGI of $109,001 instead of $109,000 raises the Part B premium by $81.20 a month and the Part D adjustment by $14.50 a month, for 12 months: $1,148.40 for the year. The tier is set by the return filed two years earlier, so the premiums you pay in 2026 depend on your 2024 income.</p>
+  </details>
+  <details><summary>Is CliffMap a tax return or tax advice?</summary>
+    <p>No. CliffMap is an educational calculator for the 2026 federal tax year. It covers federal income tax, self-employment tax, the alternative minimum tax, the net investment income tax, additional Medicare, IRMAA and the premium tax credit. It does not compute state tax, itemized deductions other than SALT and a single other-itemized field, or credits such as the EITC and education credits. Figures are estimates; check them against the forms or a tax professional before acting.</p>
+  </details>
+</section>
+
+<section class="dens-more" aria-labelledby="densMoreTitle">
+  <h2 id="densMoreTitle">More free US tax calculators</h2>
+  <p>
+    <a href="https://loodatools.com/aca-magi-cliff/">ACA MAGI &amp; 400% FPL cliff calculator</a> &middot;
+    <a href="https://loodatools.com/roth-irmaa-optimizer/">Roth conversion &amp; IRMAA cliff optimizer</a> &middot;
+    <a href="https://loodatools.com/salt-bunching/">SALT + charitable bunching optimizer</a> &middot;
+    <a href="https://loodatools.com/qbi-bonus-depreciation/">QBI &times; bonus depreciation calculator</a>
+  </p>
+</section>
+
+<div class="dens-assume">
+  <h2>Assumptions &amp; limitations</h2>
+  <ul>
+    <li><strong>Tax year:</strong> 2026 only (Rev. Proc. 2025-32 constants). Federal income tax, SE tax, AMT, NIIT, Additional Medicare, IRMAA and the premium tax credit.</li>
+    <li><strong>Deductions:</strong> the standard deduction or itemized = SALT (after the $40,400 cap) + one lump &ldquo;other itemized&rdquo; figure; no medical, charitable limits or mortgage cap.</li>
+    <li><strong>State income tax is not computed</strong> &mdash; state tax you enter is only a SALT deduction input.</li>
+    <li>AMT adjustments are the standard deduction and SALT add-backs only; no Social Security benefit taxation, EITC, education or childcare credits, or retirement-contribution deductions.</li>
+    <li>IRMAA uses this year&rsquo;s MAGI as a stand-in for the 2024 look-back year. Educational estimate, not tax, legal or investment advice.</li>
+  </ul>
+</div>
+
 </main>
 
 <!-- ideabox:start -->
