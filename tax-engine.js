@@ -200,7 +200,7 @@
     var status = STATUSES.indexOf(raw.status) >= 0 ? raw.status : 'single';
     var inp = {
       status: status,
-      age65: clamp(Math.round(num(raw.age65)), 0, 2),
+      age65: clamp(Math.round(num(raw.age65)), 0, status === 'mfj' ? 2 : 1), // two people 65+ only on a joint return
       wages: Math.max(0, num(raw.wages)),
       tips: 0,
       overtime: 0,
@@ -297,13 +297,14 @@
         qbiTentative = twenty;
       } else if (tiBeforeQbi < qbiRange[1]) {
         qbiAppPct = (tiBeforeQbi - qbiRange[0]) / (qbiRange[1] - qbiRange[0]);
-        if (inp.seSSTB) {
-          qbiTentative = Math.min(twenty * (1 - qbiAppPct), wageLimit);
-        } else {
-          qbiTentative = twenty <= wageLimit ? twenty : twenty - qbiAppPct * (twenty - wageLimit);
-        }
+        // §199A(b)(3)(B): the W-2 wage / UBIA limit phases in across the band. For an SSTB,
+        // §199A(d)(3) first scales QBI, wages and UBIA by the applicable percentage (1 - p),
+        // which scales the phased-in result by the same factor (Form 8995-A, Schedule A + Part III).
+        var qbiPhased = twenty <= wageLimit ? twenty : twenty - qbiAppPct * (twenty - wageLimit);
+        qbiTentative = inp.seSSTB ? (1 - qbiAppPct) * qbiPhased : qbiPhased;
       } else {
-        qbiTentative = inp.seSSTB ? 0 : wageLimit;
+        // Above the band: the lesser of 20% of QBI and the wage / UBIA limit (nothing for an SSTB).
+        qbiTentative = inp.seSSTB ? 0 : Math.min(twenty, wageLimit);
       }
     }
     var qbiDeduction = Math.min(qbiTentative, 0.20 * capBase);
@@ -416,6 +417,7 @@
       qbiDeduction: qbiDeduction,
       qbiWageLimit: qbiWageLimit,
       qbiAppPct: qbiAppPct,
+      tiBeforeQbi: tiBeforeQbi,
       taxableIncome: taxableIncome,
       ordinaryTI: ordinaryTI,
       cgInTI: cgInTI,
@@ -487,14 +489,19 @@
   }
 
   // Rebuild the return at a target AGI. Above today's AGI the adjustable driver grows;
-  // below it, income is taken away from the components in a fixed order, so a cliff that
-  // sits under the user's income can still be priced.
-  var REDUCIBLE = ['ordinaryOther', 'investmentIncome', 'longTermGains', 'wages', 'seIncome'];
+  // below it, income is taken away driver first (the same component the curve moves), then
+  // from the other components in a fixed order, so the chart, the cards and the headline
+  // all price one path and a cliff that sits under the user's income can still be priced.
+  var REDUCIBLE_REST = ['ordinaryOther', 'investmentIncome', 'longTermGains'];
+  function reducibleOrder(inp) {
+    return (inp.driver === 'se' ? ['seIncome', 'wages'] : ['wages', 'seIncome']).concat(REDUCIBLE_REST);
+  }
 
   function reduceIncome(inp, amount) {
     var out = {};
     for (var k in inp) if (Object.prototype.hasOwnProperty.call(inp, k)) out[k] = inp[k];
     var left = Math.max(0, amount);
+    var REDUCIBLE = reducibleOrder(inp);
     for (var i = 0; i < REDUCIBLE.length && left > 0; i++) {
       var key = REDUCIBLE[i];
       var take = Math.min(left, out[key] || 0);
@@ -597,7 +604,7 @@
       id: 'medicare-add',
       name: 'Additional Medicare tax (0.9%)',
       cite: 'IRC §3101(b)(2); SSA 2026',
-      measure: 'agi', kind: 'ramp',
+      measure: 'medbase', kind: 'ramp',
       threshold: function (o) { return HIGH_INCOME[o.input.status]; },
       applies: function (o) { return o.input.wages + o.input.seIncome > 0; },
       blurb: 'Wages and self-employment earnings above the threshold carry an extra 0.9%.'
@@ -606,7 +613,7 @@
       id: 'qbi-start',
       name: 'QBI deduction starts winding down',
       cite: 'IRC §199A(b)(3), §199A(d)(3)',
-      measure: 'ti', kind: 'ramp',
+      measure: 'tiq', kind: 'ramp',
       threshold: function (o) { return QBI[o.input.status][0]; },
       applies: function (o) { return o.qbi >= QBI_MIN_QBI; },
       blurb: 'Inside the phase-in band the 20% deduction shrinks (and disappears entirely for SSTBs).'
@@ -615,7 +622,7 @@
       id: 'qbi-end',
       name: 'QBI deduction gone',
       cite: 'IRC §199A(b)(3)(B)',
-      measure: 'ti', kind: 'ramp',
+      measure: 'tiq', kind: 'ramp',
       threshold: function (o) { return QBI[o.input.status][1]; },
       applies: function (o) { return o.qbi >= QBI_MIN_QBI; },
       blurb: 'Past the top of the band an SSTB gets nothing, and a business with no W-2 wages gets nothing.'
@@ -705,7 +712,7 @@
       id: 'b35',
       name: '35% ordinary bracket',
       cite: 'IRC §1(j)(2); Rev. Proc. 2025-32 §4.01',
-      measure: 'ti', kind: 'ramp',
+      measure: 'oti', kind: 'ramp',
       threshold: function (o) {
         var t = BRACKETS[o.input.status];
         return t[4][0];
@@ -717,7 +724,7 @@
       id: 'b37',
       name: '37% ordinary bracket',
       cite: 'IRC §1(j)(2); Rev. Proc. 2025-32 §4.01',
-      measure: 'ti', kind: 'ramp',
+      measure: 'oti', kind: 'ramp',
       threshold: function (o) { return BRACKETS[o.input.status][5][0]; },
       applies: function () { return true; },
       blurb: 'The top ordinary rate.'
@@ -747,6 +754,9 @@
 
   function measureOf(out, measure) {
     if (measure === 'ti') return out.taxableIncome;
+    if (measure === 'tiq') return out.tiBeforeQbi;   // §199A tests taxable income before the QBI deduction
+    if (measure === 'oti') return out.ordinaryTI;    // ordinary brackets ignore the capital-gain stack
+    if (measure === 'medbase') return out.input.wages + out.seEarnings; // Form 8959: wages + SE earnings
     if (measure === 'amti') return out.amti;
     if (measure === 'earned') return out.earnedIncome;
     return out.agi;
@@ -821,6 +831,17 @@
       copy[s.field] = inp[s.field] + s.amount;
       if (s.field === 'wages') { copy.tips = Math.min(copy.tips, copy.wages); copy.overtime = Math.min(copy.overtime, copy.wages); }
       var next = compute(copy);
+      // Lines this scenario's own income crosses, each tested on the cliff's own measure.
+      var crossed = [];
+      for (var c = 0; c < CLIFFS.length; c++) {
+        var def = CLIFFS[c];
+        if (!def.applies(next)) continue;
+        var line = def.threshold(next);
+        if (!isFinite(line)) continue;
+        if (measureOf(base, def.measure) <= line && measureOf(next, def.measure) > line) {
+          crossed.push({ id: def.id, name: def.name });
+        }
+      }
       rows.push({
         id: s.id,
         label: s.label,
@@ -828,6 +849,7 @@
         amount: s.amount,
         deltaTax: next.totalBurden - base.totalBurden,
         per1000: (next.totalBurden - base.totalBurden) / (next.agi - base.agi) * 1000,
+        crossed: crossed,
         result: next
       });
     }

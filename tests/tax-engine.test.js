@@ -208,8 +208,8 @@ eq('QBI $400 minimum for a small active business',
   const appPct = (tiBefore - 201750) / 75000;
   ok('QBI phase-in: taxable income inside the band', appPct > 0.2 && appPct < 0.3, `appPct=${appPct}`);
   near('QBI phase-in: non-SSTB keeps (1 − appPct) of 20%', o.qbiDeduction, 0.2 * o.qbi * (1 - appPct), 0.001);
-  eq('QBI phase-in: SSTB with no W-2 wages gets nothing',
-    T.compute({ ...raw, seSSTB: true }).qbiDeduction, 0);
+  near('QBI phase-in: SSTB with no W-2 wages keeps 20% × QBI × (1 − p)²',
+    T.compute({ ...raw, seSSTB: true }).qbiDeduction, 0.2 * o.qbi * (1 - appPct) * (1 - appPct), 0.01);
 }
 {
   eq('QBI gone above the band', T.compute({ status: 'single', seIncome: 400000 }).qbiDeduction, 0);

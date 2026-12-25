@@ -530,7 +530,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   row.addEventListener('click',function(){setOpen(row.getAttribute('aria-expanded')!=='true');});
   f.addEventListener('submit',function(e){
     if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
-    pg.value=location.href;
+    pg.value=location.origin+location.pathname; /* the #s= fragment carries the user's inputs: never send it with the note */
     b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
     try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
   });

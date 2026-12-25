@@ -20,6 +20,7 @@
   function pct(v, d) { return (v * 100).toFixed(d == null ? 1 : d) + '%'; }
 
   var STATUS_LABEL = { single: 'Single', mfj: 'Married filing jointly', mfs: 'Married filing separately', hoh: 'Head of household' };
+  var MEASURE_LABEL = { agi: 'AGI', ti: 'taxable income', tiq: 'taxable income', oti: 'ordinary taxable income', amti: 'AMTI', medbase: 'wages + SE earnings' };
 
   var NUMBER_FIELDS = [
     'wages', 'seIncome', 'longTermGains', 'investmentIncome', 'ordinaryOther',
@@ -62,6 +63,8 @@
       s[f] = el ? (parseFloat(el.value) || 0) : 0;
     });
     s.age65 = parseInt($('#age65').value, 10) || 0;
+    // "Two (joint)" only exists on a joint return; keep the control and the engine in step.
+    if (s.status !== 'mfj' && s.age65 > 1) { s.age65 = 1; $('#age65').value = '1'; }
     s.seSSTB = $('#seSSTB').checked;
     s.aca = $('#aca').checked;
     return s;
@@ -80,12 +83,13 @@
     syncSliders(s);
   }
 
-  function syncSliders(s) {
+  function syncSliders(s, fromInput) {
     var slider = $('#wages-slider'), input = $('#wages');
     var max = Math.max(1500000, Math.ceil((s.wages || 0) / 100000) * 100000);
     slider.max = String(max);
     slider.value = String(Math.min(s.wages || 0, max));
-    input.value = s.wages || 0;
+    // Never rewrite the field the user is typing in: it moves the caret and eats "." and "-".
+    if (!fromInput) input.value = s.wages || 0;
     var hint = $('#wages-hint');
     if (hint) hint.textContent = s.wages > 0 ? 'Slide to see the whole map move.' : '';
   }
@@ -151,6 +155,9 @@
   }
 
   function drawAll() {
+    // The next $1,000 comes from the income the user actually has: with a business profit and
+    // no W-2 wages, move the business profit (engine driver 'se') instead of adding phantom wages.
+    state.driver = (!(parseFloat(state.wages) > 0) && parseFloat(state.seIncome) > 0) ? 'se' : 'wages';
     report = E.cliffReport(state);
     autoRange(report.current.agi);
     var cur = report.current;
@@ -219,7 +226,11 @@
         : c.distance > 0 ? money(c.distance) + ' to go' : 'past by ' + money(-c.distance);
       var premium = c.premiumPer1000;
       var premiumText;
-      if (Math.abs(premium) < 5) {
+      if (c.kind === 'step' && Math.abs(c.stepCost) >= 5) {
+        // A step cliff is charged once for the year when the line is crossed, not on every $1,000 after it.
+        premiumText = '<b>' + (c.stepCost > 0 ? '+' : '') + money(c.stepCost) + '</b> for the year, charged once ' +
+          (c.distance < 0 ? 'at that line — you are already past it.' : 'when you cross the line, not per $1,000.');
+      } else if (Math.abs(premium) < 5) {
         premiumText = 'No extra charge at this income — the line does not change your bill.';
       } else if (premium > 0) {
         premiumText = c.distance < 0
@@ -232,7 +243,7 @@
       card.className = 'card ' + cls;
       card.innerHTML =
         '<div class="card-top"><span class="card-rank">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="card-rank">' + (c.measure === 'agi' ? 'AGI' : c.measure === 'ti' ? 'taxable income' : 'AMTI') + '</span></div>' +
+        '<span class="card-rank">' + (MEASURE_LABEL[c.measure] || 'AGI') + '</span></div>' +
         '<h3>' + c.name + '</h3>' +
         '<p class="dist">' + head + '</p>' +
         '<p class="at">line at ' + money(c.agiAt) + ' AGI</p>' +
@@ -305,9 +316,9 @@
     var body = $('#scenario-body');
     body.innerHTML = '';
     sc.rows.forEach(function (r) {
-      var crossed = report.cliffs.filter(function (c) {
-        return (c.agiAt > sc.base.agi && c.agiAt <= r.result.agi);
-      }).slice(0, 2);
+      // Lines this scenario's own income crosses (a capital gain does not move ordinary taxable
+      // income, a conversion does not move wages), as computed by the engine per cliff measure.
+      var crossed = (r.crossed || []).slice(0, 2);
       var tr = document.createElement('tr');
       tr.innerHTML =
         '<td class="what"><strong>' + r.label + '</strong><span>' + r.note + '</span></td>' +
@@ -621,7 +632,7 @@
 
   $$('#inputs input[type="number"], #inputs input[type="checkbox"], #age65').forEach(function (el) {
     el.addEventListener('input', function () {
-      if (el.id === 'wages') syncSliders({ wages: parseFloat(el.value) || 0 });
+      if (el.id === 'wages') syncSliders({ wages: parseFloat(el.value) || 0 }, true);
       schedule('input');
     });
     el.addEventListener('change', function () { schedule('input'); });
